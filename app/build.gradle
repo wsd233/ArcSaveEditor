@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+
+def licenseAssets = layout.buildDirectory.dir('generated/licenseAssets').get().asFile
+def copyLicenseAssets = tasks.register('copyLicenseAssets', Sync) {
+    from rootProject.files('LICENSE', 'NOTICE')
+    into licenseAssets
+}
+
+tasks.named('preBuild') {
+    dependsOn copyLicenseAssets
+}
+
+android {
+    namespace = 'moe.wsd.arcsave'
+    compileSdk = 37
+    buildToolsVersion = providers.gradleProperty('androidBuildToolsVersion').get()
+    sourceSets.main.assets.srcDir licenseAssets
+
+    defaultConfig {
+        applicationId = 'moe.wsd.arcsave'
+        minSdk = 33
+        targetSdk = 35
+        def apkVersion = providers.gradleProperty('apkVersion').get()
+        def parts = apkVersion.split('\\.', -1)
+        if (parts.size() != 3 || !parts.every { it ==~ /0|[1-9][0-9]{0,2}/ } || apkVersion == '0.0.0') {
+            throw new GradleException('Invalid apkVersion. Use x.y.z with each part between 0 and 999.')
+        }
+        def (major, minor, patch) = parts.collect { it.toInteger() }
+        versionCode = major * 1_000_000 + minor * 1_000 + patch
+        versionName = apkVersion
+        def runNumber = providers.environmentVariable('ARC_CI_RUN_NUMBER').getOrElse('0').toLong()
+        buildConfigField 'long', 'CI_RUN_NUMBER', "${runNumber}L"
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    splits {
+        abi {
+            enable = providers.gradleProperty('splitApks').isPresent()
+            reset()
+            include 'arm64-v8a'
+            universalApk = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation 'io.github.suqi8.coui.kmp:coui-ui-android:2.3.0'
+    implementation 'io.github.suqi8.coui.kmp:coui-preference-android:2.3.0'
+    implementation 'io.github.suqi8.coui.kmp:coui-icons-android:2.3.0'
+    implementation 'androidx.activity:activity-compose:1.12.1'
+    implementation 'io.github.suqi8.coui.kmp:coui-blur-android:2.3.0'
+    implementation 'io.github.suqi8.coui.kmp:coui-nav-android:2.3.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0'
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
+}

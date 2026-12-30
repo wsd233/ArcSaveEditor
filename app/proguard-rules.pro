@@ -1,0 +1,2 @@
+-keepnames class moe.wsd.arcsave.ui.navigation.Route
+-keepnames class moe.wsd.arcsave.ui.navigation.Route$*

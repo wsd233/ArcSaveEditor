@@ -1,0 +1,316 @@
+<resources>
+    <!-- 通用 -->
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="delete">删除</string>
+    <string name="deselect_all">取消全选</string>
+    <string name="done">完成</string>
+    <string name="edit_mode">编辑</string>
+    <string name="more">更多</string>
+    <string name="navigate_back">返回</string>
+    <string name="ok">确定</string>
+    <string name="operation_failed">无法完成</string>
+    <string name="operation_incomplete">操作未完成</string>
+    <string name="save">保存</string>
+    <string name="select_all">全选</string>
+    <string name="select_items">选择项目</string>
+
+    <!-- 导航 -->
+    <string name="nav_home">首页</string>
+    <string name="nav_logs">日志</string>
+    <string name="nav_scores">成绩</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 存档概览 -->
+    <string name="save_overview">存档概览</string>
+    <string name="overview_songs">已游玩曲目</string>
+    <string name="overview_scores">成绩记录</string>
+    <string name="current_save">当前存档</string>
+    <string name="refresh_save">刷新存档</string>
+    <string name="save_diagnostics">存档诊断</string>
+    <string name="diagnostic_results">诊断结果</string>
+    <string name="diagnostic_log">已诊断 %1$s</string>
+
+    <!-- 游戏管理 -->
+    <string name="active_game">当前游戏</string>
+    <string name="add_game">添加游戏</string>
+    <string name="add_game_first">请先在游戏管理中添加游戏</string>
+    <string name="android_user">用户 %1$d</string>
+    <string name="select_game">选择游戏</string>
+    <string name="remove_game">移除游戏</string>
+    <string name="search_apps">搜索应用</string>
+    <string name="loading_apps">正在读取应用列表</string>
+    <string name="no_apps">未找到应用</string>
+    <string name="no_game_selected">未选择游戏</string>
+    <string name="game_added">已添加 %1$s</string>
+    <string name="game_already_added">已添加</string>
+    <string name="game_list_failed">无法读取已安装的游戏列表</string>
+    <string name="game_read_failed">存档读取失败</string>
+    <string name="game_running">请先退出游戏</string>
+    <string name="game_save_inaccessible">无法访问 files/st3\n请检查所选用户和 Root 设置</string>
+    <string name="game_save_not_found">没有找到游戏存档</string>
+    <string name="game_score_changed">游戏中的 %1$s %2$s 成绩已变化\n请重新读取存档</string>
+    <string name="game_state_unknown">无法确认游戏是否已退出，操作已取消\n请检查 Root 权限和系统进程</string>
+    <plurals name="game_scores_loaded">
+        <item quantity="other">从 %2$s 读取了 %1$d 条成绩</item>
+    </plurals>
+    <plurals name="remove_games_summary">
+        <item quantity="other">从列表中移除 %1$d 个游戏？</item>
+    </plurals>
+
+    <!-- 存档读写 -->
+    <string name="save_changed">游戏存档已变化\n请重新读取后再合并</string>
+    <string name="save_context_invalid">SELinux 文件标签校验失败</string>
+    <string name="save_duplicate_score">存档中同一谱面有多条成绩</string>
+    <string name="save_file_failed">存档保存失败</string>
+    <string name="save_invalid">无效的 ST3 存档</string>
+    <string name="save_invalid_clear">通关记录不完整或与成绩不匹配</string>
+    <string name="save_invalid_score">成绩记录缺少必要字段或字段值无效</string>
+    <string name="save_invalid_version">存档版本缺失或无效</string>
+    <string name="save_loaded">存档已加载</string>
+    <string name="save_pending_journal">存档数据库有未合并的日志\n请重新打开游戏并正常退出</string>
+    <string name="save_read_failed">存档读取失败\n请检查文件权限并重新选择</string>
+    <string name="save_schema_mismatch">存档结构版本不一致</string>
+    <string name="save_too_many_scores">存档中的成绩超过 %1$d 条</string>
+    <string name="save_unsupported_schema">不支持此存档的数据库结构</string>
+
+    <!-- 导入与导出 -->
+    <string name="file_too_large">文件大小超过上限</string>
+    <string name="picker_unavailable">系统文件选择器不可用</string>
+    <string name="imported_file">导入文件</string>
+    <string name="import_empty_save">存档中没有成绩\n请先在游戏中游玩一次，再导入最新存档</string>
+    <string name="import_save">导入存档</string>
+    <string name="import_scores">导入成绩</string>
+    <string name="export_choose">选择目录</string>
+    <string name="export_done">已导出 %1$s</string>
+    <string name="export_expired">请重新选择要导出的存档</string>
+    <string name="export_failed">存档导出失败</string>
+    <string name="export_folder">存档导出目录</string>
+    <string name="export_folder_permission">请选择可读写的文件夹</string>
+    <string name="export_forget">取消目录授权</string>
+    <string name="export_logs">导出日志</string>
+    <string name="export_occupied">文件名已被占用</string>
+    <string name="export_scores">导出成绩</string>
+    <string name="export_success">导出成功</string>
+    <string name="export_suffix">请选择支持无扩展名文件的目录</string>
+    <string name="export_verify_failed">导出校验失败</string>
+    <plurals name="confirm_import">
+        <item quantity="other">导入存档中的 %1$d 条成绩？</item>
+    </plurals>
+
+    <!-- 备份与恢复 -->
+    <string name="backup_all">全部来源</string>
+    <string name="backup_and_export">备份与导出</string>
+    <string name="backup_and_restore">备份与恢复</string>
+    <string name="backup_cleanup_failed">存档已加载\n旧备份清理失败</string>
+    <string name="backup_delete">删除备份</string>
+    <string name="backup_delete_failed">部分备份删除失败\n已删除 %1$d/%2$d 份</string>
+    <string name="backup_delete_one">确认删除 %1$s？</string>
+    <string name="backup_empty">暂无备份</string>
+    <string name="backup_export">导出</string>
+    <string name="backup_export_failed">备份导出失败</string>
+    <string name="backup_import">导入</string>
+    <string name="backup_limit">备份数量上限</string>
+    <string name="backup_limit_integer">备份数量必须为整数</string>
+    <string name="backup_merge">合并</string>
+    <string name="backup_new">新建备份</string>
+    <string name="backup_read_failed">无法读取备份</string>
+    <string name="backup_restore">恢复</string>
+    <string name="backup_restore_confirm">将备份中的 %1$d 条成绩恢复到编辑器？\n写回时会删除游戏中未包含在备份里的成绩</string>
+    <string name="backup_restore_title">恢复备份</string>
+    <string name="backup_saved">备份已保存</string>
+    <string name="backup_source">备份来源</string>
+    <string name="backup_unlimited">不限</string>
+    <plurals name="backup_count">
+        <item quantity="other">共 %1$d 份备份</item>
+    </plurals>
+    <plurals name="backup_delete_many">
+        <item quantity="other">确认删除选中的 %1$d 份备份？</item>
+    </plurals>
+    <plurals name="backup_deleted">
+        <item quantity="other">已删除 %1$d 份备份</item>
+    </plurals>
+    <plurals name="backup_limit_maximum">
+        <item quantity="other">备份数量最多为 %1$d</item>
+    </plurals>
+    <plurals name="backup_limit_minimum">
+        <item quantity="other">备份数量最少为 %1$d</item>
+    </plurals>
+    <plurals name="backup_trim">
+        <item quantity="other">保存后将删除最早的 %1$d 份备份</item>
+    </plurals>
+
+    <!-- 合并存档 -->
+    <string name="merge_action_editor">合并并查看</string>
+    <string name="merge_action_file">合并并导出</string>
+    <string name="merge_action_game">合并并写入游戏</string>
+    <string name="merge_choose_game">选择要写入的游戏</string>
+    <string name="merge_choose_manually">手动选择</string>
+    <string name="merge_confirm_editor">用合并结果替换当前存档？</string>
+    <string name="merge_conflicts">查看冲突成绩</string>
+    <string name="merge_conflicts_title">冲突成绩</string>
+    <string name="merge_dest_editor">在成绩页查看和编辑</string>
+    <string name="merge_dest_file">导出为 ST3 文件</string>
+    <string name="merge_dest_game">写入指定游戏</string>
+    <string name="merge_game_done">已写入 %1$s\n新增 %2$d 条，更新 %3$d 条</string>
+    <string name="merge_keep_first">保留第一个存档</string>
+    <string name="merge_keep_highest">保留最高分</string>
+    <string name="merge_keep_second">保留第二个存档</string>
+    <string name="merge_manual">逐条选择</string>
+    <string name="merge_pick_a">第一个存档</string>
+    <string name="merge_pick_b">第二个存档</string>
+    <string name="merge_policy_choice">冲突处理方式</string>
+    <string name="merge_saves">合并存档</string>
+    <string name="merge_score_summary">%1$s %2$s %3$s\nPure %4$d (+%5$d)\nFar %6$d\u0020\u0020Lost %7$d\n回忆率 %8$d</string>
+    <string name="reload_before_merge">存档已变化，请重新读取后合并</string>
+    <plurals name="merge_confirm_count">
+        <item quantity="other">合并后共 %1$d 条成绩，%2$s</item>
+    </plurals>
+    <plurals name="merge_conflict_count">
+        <item quantity="other">%1$d 条冲突</item>
+    </plurals>
+    <plurals name="merge_result_count">
+        <item quantity="other">合并后共 %1$d 条成绩</item>
+    </plurals>
+    <plurals name="merge_source_loaded">
+        <item quantity="other">已加载 %2$s（%1$d 条成绩）</item>
+    </plurals>
+    <plurals name="merge_source_summary">
+        <item quantity="other">%2$s（%1$d 条）</item>
+    </plurals>
+
+    <!-- 写回游戏 -->
+    <string name="write_again">再次确认写回</string>
+    <string name="write_context_changed">存档来源已变化\n已取消写回</string>
+    <string name="write_delta_result">写回成功\n新增 %1$d 条，修改 %2$d 条，删除 %3$d 条</string>
+    <string name="write_empty_songlist_log">未读取到 %1$s 的有效曲目列表\n以下 %2$d 张谱面无法核对</string>
+    <string name="write_missing_log">%1$s 的曲目列表中缺少以下 %2$d 张谱面</string>
+    <string name="write_no_changes">暂无改动</string>
+    <string name="write_prompt">确认写入此游戏？</string>
+    <string name="write_replaced_unverified">游戏存档已替换，但校验失败\n请重新读取游戏存档</string>
+    <string name="write_restore_warning">完整恢复会删除当前存档中没有的游戏成绩及对应的通关记录\n其他游戏数据会保留</string>
+    <string name="write_result_unknown">无法确认是否写回成功\n请先重新读取游戏存档</string>
+    <string name="write_songlist_mismatch">部分谱面未通过曲目列表校验\n请查看日志</string>
+    <string name="write_sync_failed">游戏存档已写回，但本地同步失败\n请重新读取游戏存档</string>
+    <string name="write_to_game">写回游戏</string>
+    <string name="write_verify_failed">写回校验失败</string>
+    <string name="force_write">强制写入</string>
+    <string name="force_write_confirm">确认强制写入</string>
+    <string name="force_write_prompt">强制写入目标曲目列表中没有的谱面成绩？</string>
+
+    <!-- 成绩列表 -->
+    <string name="loading_scores">正在整理成绩</string>
+    <string name="search_song">搜索曲名</string>
+    <string name="no_matching_songs">未找到匹配的曲目</string>
+    <string name="no_scores">还没有成绩</string>
+    <string name="show_unplayed">显示未游玩曲目</string>
+    <string name="hide_unplayed">隐藏未游玩曲目</string>
+    <string name="unplayed">未游玩</string>
+    <string name="song_jacket">曲绘</string>
+
+    <!-- 成绩编辑 -->
+    <string name="score">分数</string>
+    <string name="calculate_score">按判定计算</string>
+    <string name="clear_type">通关类型</string>
+    <string name="unknown_clear">未知 (%1$d)</string>
+    <string name="total_pure">总 Pure</string>
+    <string name="shiny_pure">大 Pure</string>
+    <string name="recollection_rate">回忆率</string>
+    <string name="enter_notes">请输入判定数量</string>
+    <string name="invalid_clear_type">请选择合法的通关类型</string>
+    <string name="invalid_health">请输入 -1 到 100 之间的整数</string>
+    <string name="invalid_input">输入无效</string>
+    <string name="invalid_judgment">%1$s 必须是 0 到 200,000 之间的整数</string>
+    <string name="invalid_score">请输入 0 到 10,200,000 之间的整数</string>
+    <string name="score_mismatch">分数与判定不一致，应为 %1$d</string>
+    <string name="shiny_exceeds_total">大 Pure 数量不能超过总 Pure</string>
+    <string name="chart_not_in_songlist">当前曲目列表中没有该谱面</string>
+    <string name="delete_score">删除此成绩</string>
+    <string name="delete_scores">删除成绩</string>
+    <string name="discard_changes_confirm">放弃未保存的修改？</string>
+    <string name="unsaved_changes">未保存的修改</string>
+    <string name="scores_saved">成绩已保存</string>
+    <plurals name="score_count">
+        <item quantity="other">%1$d 条成绩</item>
+    </plurals>
+    <plurals name="selected_items">
+        <item quantity="other">已选择 %1$d 项</item>
+    </plurals>
+    <plurals name="delete_confirm">
+        <item quantity="other">确认删除 %1$d 条成绩？</item>
+    </plurals>
+    <plurals name="deleted_scores">
+        <item quantity="other">已删除 %1$d 条成绩</item>
+    </plurals>
+
+    <!-- 日志 -->
+    <string name="clear_logs">清空日志</string>
+    <string name="clear_logs_confirm">清空日志？</string>
+    <string name="log_failure">失败：%1$s</string>
+    <string name="log_score_invalid">成绩输入无效</string>
+    <string name="log_score_save_failed">成绩保存失败</string>
+    <string name="logs_empty">暂无日志</string>
+    <string name="logs_exported">日志已导出</string>
+
+    <!-- 权限 -->
+    <string name="permissions">权限</string>
+    <string name="root_access">Root 权限</string>
+    <string name="root_authorization_failed">Root 授权失败</string>
+    <string name="root_authorization_success">Root 授权成功</string>
+    <string name="root_authorized">已授权</string>
+    <string name="root_check_access">检查 Root 权限</string>
+    <string name="root_disabled">已关闭 Root 功能</string>
+    <string name="root_failed">Root 操作失败（退出码 %1$d）\n请检查 Root 权限</string>
+    <string name="root_namespace_failed">无法进入全局挂载命名空间\n请检查 Root 管理器设置</string>
+    <string name="root_not_authorized">未授权</string>
+    <string name="root_required">请先授权 Root</string>
+    <string name="root_timeout">Root 请求超时\n请检查 Root 管理器</string>
+
+    <!-- 外观和语言 -->
+    <string name="appearance_and_language">外观和语言</string>
+    <string name="display_mode">显示模式</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="theme_color">主题色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_light">浅色</string>
+    <string name="custom">自定义</string>
+    <string name="custom_color">自定义颜色</string>
+    <string name="language">语言</string>
+    <string name="language_unavailable">当前设备无法切换语言</string>
+
+    <!-- 应用更新 -->
+    <string name="updates">更新</string>
+    <string name="update_auto">启动时自动检查更新</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_channel">更新渠道</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查更新</string>
+    <string name="update_downloading">正在下载更新</string>
+    <string name="update_empty">暂无更新</string>
+    <string name="update_expired">安装包已失效\n请重新下载</string>
+    <string name="update_failed">检查更新失败</string>
+    <string name="update_install">下载并安装</string>
+    <string name="update_install_failed">无法打开系统安装器</string>
+    <string name="update_invalid">安装包校验失败</string>
+    <string name="update_permission">请允许安装未知应用</string>
+    <string name="update_release">正式版</string>
+
+    <!-- 曲目资源 -->
+    <string name="resources_auto">自动更新资源</string>
+    <string name="resources_available">发现资源更新</string>
+    <string name="resources_category">曲目资源</string>
+    <string name="resources_check">检查资源更新</string>
+    <string name="resources_confirm">将曲目资源更新至 %1$s？</string>
+    <string name="resources_current">资源已是最新版本</string>
+    <string name="resources_failed">获取资源失败</string>
+    <string name="resources_missing">未下载</string>
+    <string name="resources_updated">资源已更新至 %1$s</string>
+    <string name="resources_updating">正在更新资源</string>
+    <string name="resources_version">资源版本号</string>
+
+    <!-- 关于 -->
+    <string name="about">关于</string>
+    <string name="app_version">版本号</string>
+    <string name="repository">仓库地址</string>
+    <string name="browser_unavailable">无法打开链接</string>
+</resources>

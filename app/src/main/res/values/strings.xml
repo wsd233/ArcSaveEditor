@@ -1,0 +1,334 @@
+<resources>
+    <!-- 通用 -->
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="delete">Delete</string>
+    <string name="deselect_all">Deselect all</string>
+    <string name="done">Done</string>
+    <string name="edit_mode">Edit</string>
+    <string name="more">More</string>
+    <string name="navigate_back">Back</string>
+    <string name="ok">OK</string>
+    <string name="operation_failed">Unable to complete</string>
+    <string name="operation_incomplete">Operation incomplete</string>
+    <string name="save">Save</string>
+    <string name="select_all">Select all</string>
+    <string name="select_items">Select items</string>
+
+    <!-- 导航 -->
+    <string name="nav_home">Home</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_scores">Scores</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- 存档概览 -->
+    <string name="save_overview">Save overview</string>
+    <string name="overview_songs">Songs played</string>
+    <string name="overview_scores">Scores</string>
+    <string name="current_save">Current save</string>
+    <string name="refresh_save">Refresh save</string>
+    <string name="save_diagnostics">Save diagnostics</string>
+    <string name="diagnostic_results">Diagnostics</string>
+    <string name="diagnostic_log">Checked %1$s</string>
+
+    <!-- 游戏管理 -->
+    <string name="active_game">Current game</string>
+    <string name="add_game">Add game</string>
+    <string name="add_game_first">Add a game in game management first</string>
+    <string name="android_user">User %1$d</string>
+    <string name="select_game">Select game</string>
+    <string name="remove_game">Remove game</string>
+    <string name="search_apps">Search applications</string>
+    <string name="loading_apps">Loading apps</string>
+    <string name="no_apps">No matching applications</string>
+    <string name="no_game_selected">No game selected</string>
+    <string name="game_added">Added %1$s</string>
+    <string name="game_already_added">Already added</string>
+    <string name="game_list_failed">Could not load the list of installed games</string>
+    <string name="game_read_failed">Could not load the game save</string>
+    <string name="game_running">Close the game first</string>
+    <string name="game_save_inaccessible">Cannot access files/st3\nCheck the selected user and Root settings</string>
+    <string name="game_save_not_found">Game save not found</string>
+    <string name="game_score_changed">The score for %1$s %2$s has changed\nReload the game save</string>
+    <string name="game_state_unknown">Could not confirm the game has closed\nOperation canceled\nCheck Root access and running processes</string>
+    <plurals name="game_scores_loaded">
+        <item quantity="one">Read %1$d score from %2$s</item>
+        <item quantity="other">Read %1$d scores from %2$s</item>
+    </plurals>
+    <plurals name="remove_games_summary">
+        <item quantity="one">Remove %1$d game from the list?</item>
+        <item quantity="other">Remove %1$d games from the list?</item>
+    </plurals>
+
+    <!-- 存档读写 -->
+    <string name="save_changed">Game save changed\nReload it before merging</string>
+    <string name="save_context_invalid">The SELinux file label could not be verified</string>
+    <string name="save_duplicate_score">The save contains multiple scores for the same chart</string>
+    <string name="save_file_failed">Could not save the file</string>
+    <string name="save_invalid">Invalid ST3 save</string>
+    <string name="save_invalid_clear">Clear records are incomplete or do not match the scores</string>
+    <string name="save_invalid_score">A score has missing or invalid fields</string>
+    <string name="save_invalid_version">The save version is missing or invalid</string>
+    <string name="save_loaded">Save loaded</string>
+    <string name="save_pending_journal">Pending database journal\nReopen the game and exit normally</string>
+    <string name="save_read_failed">Could not read the save\nCheck file access and select it again</string>
+    <string name="save_schema_mismatch">Save schema versions differ</string>
+    <string name="save_too_many_scores">Score limit exceeded (maximum %1$d)</string>
+    <string name="save_unsupported_schema">Unsupported save structure</string>
+
+    <!-- 导入与导出 -->
+    <string name="file_too_large">File too large</string>
+    <string name="picker_unavailable">The system file picker is unavailable</string>
+    <string name="imported_file">Imported file</string>
+    <string name="import_empty_save">No scores in this save\nPlay a chart first, then import the latest save</string>
+    <string name="import_save">Import save</string>
+    <string name="import_scores">Import scores</string>
+    <string name="export_choose">Choose folder</string>
+    <string name="export_done">Exported %1$s</string>
+    <string name="export_expired">Select the save again</string>
+    <string name="export_failed">Could not export the save</string>
+    <string name="export_folder">Save export folder</string>
+    <string name="export_folder_permission">Choose a readable and writable folder</string>
+    <string name="export_forget">Forget export folder</string>
+    <string name="export_logs">Export logs</string>
+    <string name="export_occupied">Filename already in use</string>
+    <string name="export_scores">Export scores</string>
+    <string name="export_success">Export successful</string>
+    <string name="export_suffix">Choose a folder that supports files without extensions</string>
+    <string name="export_verify_failed">Export verification failed</string>
+    <plurals name="confirm_import">
+        <item quantity="one">Import %1$d score from this save?</item>
+        <item quantity="other">Import %1$d scores from this save?</item>
+    </plurals>
+
+    <!-- 备份与恢复 -->
+    <string name="backup_all">All sources</string>
+    <string name="backup_and_export">Backups and export</string>
+    <string name="backup_and_restore">Backup and restore</string>
+    <string name="backup_cleanup_failed">Save loaded\nCould not remove old backups</string>
+    <string name="backup_delete">Delete backups</string>
+    <string name="backup_delete_failed">Could not delete all backups\nDeleted %1$d of %2$d</string>
+    <string name="backup_delete_one">Delete %1$s?</string>
+    <string name="backup_empty">No backups yet</string>
+    <string name="backup_export">Export</string>
+    <string name="backup_export_failed">Could not export backups</string>
+    <string name="backup_import">Imported</string>
+    <string name="backup_limit">Backup limit</string>
+    <string name="backup_limit_integer">Enter a whole number</string>
+    <string name="backup_merge">Merged</string>
+    <string name="backup_new">New backup</string>
+    <string name="backup_read_failed">Could not load backups</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_restore_confirm">Restore all scores from this backup?\nScores in backup: %1$d\nWriting back will delete game scores missing from this backup</string>
+    <string name="backup_restore_title">Restore backup</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_source">Source</string>
+    <string name="backup_unlimited">Unlimited</string>
+    <plurals name="backup_count">
+        <item quantity="one">%1$d backup</item>
+        <item quantity="other">%1$d backups</item>
+    </plurals>
+    <plurals name="backup_delete_many">
+        <item quantity="one">Delete %1$d selected backup?</item>
+        <item quantity="other">Delete %1$d selected backups?</item>
+    </plurals>
+    <plurals name="backup_deleted">
+        <item quantity="one">Deleted %1$d backup</item>
+        <item quantity="other">Deleted %1$d backups</item>
+    </plurals>
+    <plurals name="backup_limit_maximum">
+        <item quantity="one">Keep at most %1$d backup</item>
+        <item quantity="other">Keep at most %1$d backups</item>
+    </plurals>
+    <plurals name="backup_limit_minimum">
+        <item quantity="one">Keep at least %1$d backup</item>
+        <item quantity="other">Keep at least %1$d backups</item>
+    </plurals>
+    <plurals name="backup_trim">
+        <item quantity="one">Saving will delete the oldest backup</item>
+        <item quantity="other">Saving will delete the oldest %1$d backups</item>
+    </plurals>
+
+    <!-- 合并存档 -->
+    <string name="merge_action_editor">Merge and view</string>
+    <string name="merge_action_file">Merge and export</string>
+    <string name="merge_action_game">Merge and write to game</string>
+    <string name="merge_choose_game">Choose the destination game</string>
+    <string name="merge_choose_manually">Manual</string>
+    <string name="merge_confirm_editor">Replace the current save with the merged scores?</string>
+    <string name="merge_conflicts">View conflicting scores</string>
+    <string name="merge_conflicts_title">Conflicting scores</string>
+    <string name="merge_dest_editor">View and edit scores</string>
+    <string name="merge_dest_file">Export as an ST3 file</string>
+    <string name="merge_dest_game">Write to a game</string>
+    <string name="merge_game_done">Saved to %1$s\nAdded %2$d, updated %3$d</string>
+    <string name="merge_keep_first">Keep first save</string>
+    <string name="merge_keep_highest">Keep highest score</string>
+    <string name="merge_keep_second">Keep second save</string>
+    <string name="merge_manual">Choose scores</string>
+    <string name="merge_pick_a">First save</string>
+    <string name="merge_pick_b">Second save</string>
+    <string name="merge_policy_choice">Conflict handling</string>
+    <string name="merge_saves">Merge saves</string>
+    <string name="merge_score_summary">%1$s %2$s %3$s\nPure %4$d (+%5$d)\nFar %6$d\u0020\u0020Lost %7$d\nRecollection rate %8$d</string>
+    <string name="reload_before_merge">Reload the changed game save before merging</string>
+    <plurals name="merge_confirm_count">
+        <item quantity="one">%1$d merged score, %2$s</item>
+        <item quantity="other">%1$d merged scores, %2$s</item>
+    </plurals>
+    <plurals name="merge_conflict_count">
+        <item quantity="one">%1$d conflict</item>
+        <item quantity="other">%1$d conflicts</item>
+    </plurals>
+    <plurals name="merge_result_count">
+        <item quantity="one">%1$d score after merging</item>
+        <item quantity="other">%1$d scores after merging</item>
+    </plurals>
+    <plurals name="merge_source_loaded">
+        <item quantity="one">Loaded %2$s (%1$d score)</item>
+        <item quantity="other">Loaded %2$s (%1$d scores)</item>
+    </plurals>
+    <plurals name="merge_source_summary">
+        <item quantity="one">%2$s (%1$d score)</item>
+        <item quantity="other">%2$s (%1$d scores)</item>
+    </plurals>
+
+    <!-- 写回游戏 -->
+    <string name="write_again">Confirm write again</string>
+    <string name="write_context_changed">Save source changed\nWrite canceled</string>
+    <string name="write_delta_result">Save written\nAdded %1$d, updated %2$d, deleted %3$d</string>
+    <string name="write_empty_songlist_log">Could not load the songlist for %1$s\nUnverified charts (%2$d)</string>
+    <string name="write_missing_log">Charts missing from the songlist for %1$s (%2$d)</string>
+    <string name="write_no_changes">No changes</string>
+    <string name="write_prompt">Write to this game?</string>
+    <string name="write_replaced_unverified">Game save replaced but verification failed\nReload the game save</string>
+    <string name="write_restore_warning">Restoring deletes game scores missing from this save and their clear records\nOther game data is kept</string>
+    <string name="write_result_unknown">Could not confirm the write\nReload the game save before continuing</string>
+    <string name="write_songlist_mismatch">Some charts could not be verified\nSee the log for details</string>
+    <string name="write_sync_failed">Game save updated but local sync failed\nReload the game save</string>
+    <string name="write_to_game">Write to game</string>
+    <string name="write_verify_failed">Write verification failed</string>
+    <string name="force_write">Force write</string>
+    <string name="force_write_confirm">Confirm force write</string>
+    <string name="force_write_prompt">Write scores for charts missing from the target songlist?</string>
+
+    <!-- 成绩列表 -->
+    <string name="loading_scores">Loading scores</string>
+    <string name="search_song">Search songs</string>
+    <string name="no_matching_songs">No matching songs</string>
+    <string name="no_scores">No scores yet</string>
+    <string name="show_unplayed">Show unplayed songs</string>
+    <string name="hide_unplayed">Hide unplayed songs</string>
+    <string name="unplayed">Unplayed</string>
+    <string name="song_jacket">Jacket</string>
+
+    <!-- 成绩编辑 -->
+    <string name="score">Score</string>
+    <string name="calculate_score">Calculate</string>
+    <string name="clear_type">Clear type</string>
+    <string name="unknown_clear">Unknown (%1$d)</string>
+    <string name="total_pure">Total PURE</string>
+    <string name="shiny_pure">Shiny PURE</string>
+    <string name="recollection_rate">Recollection rate</string>
+    <string name="enter_notes">Enter the judgment counts</string>
+    <string name="invalid_clear_type">Choose a valid clear type</string>
+    <string name="invalid_health">Recollection rate must be an integer from -1 to 100</string>
+    <string name="invalid_input">Invalid input</string>
+    <string name="invalid_judgment">%1$s must be an integer from 0 to 200,000</string>
+    <string name="invalid_score">Enter an integer from 0 to 10,200,000</string>
+    <string name="score_mismatch">Score does not match judgments\nExpected %1$d</string>
+    <string name="shiny_exceeds_total">Shiny PURE cannot exceed total PURE</string>
+    <string name="chart_not_in_songlist">Chart missing from the current songlist</string>
+    <string name="delete_score">Delete this score</string>
+    <string name="delete_scores">Delete scores</string>
+    <string name="discard_changes_confirm">Discard unsaved changes?</string>
+    <string name="unsaved_changes">Unsaved changes</string>
+    <string name="scores_saved">Scores saved</string>
+    <plurals name="score_count">
+        <item quantity="one">%1$d score</item>
+        <item quantity="other">%1$d scores</item>
+    </plurals>
+    <plurals name="selected_items">
+        <item quantity="one">%1$d item selected</item>
+        <item quantity="other">%1$d items selected</item>
+    </plurals>
+    <plurals name="delete_confirm">
+        <item quantity="one">Delete %1$d score?</item>
+        <item quantity="other">Delete %1$d scores?</item>
+    </plurals>
+    <plurals name="deleted_scores">
+        <item quantity="one">Deleted %1$d score</item>
+        <item quantity="other">Deleted %1$d scores</item>
+    </plurals>
+
+    <!-- 日志 -->
+    <string name="clear_logs">Clear logs</string>
+    <string name="clear_logs_confirm">Clear all logs?</string>
+    <string name="log_failure">Failed: %1$s</string>
+    <string name="log_score_invalid">Invalid score input</string>
+    <string name="log_score_save_failed">Could not save scores</string>
+    <string name="logs_empty">No logs</string>
+    <string name="logs_exported">Logs exported</string>
+
+    <!-- 权限 -->
+    <string name="permissions">Permissions</string>
+    <string name="root_access">Root access</string>
+    <string name="root_authorization_failed">Root authorization failed</string>
+    <string name="root_authorization_success">Root authorized</string>
+    <string name="root_authorized">Authorized</string>
+    <string name="root_check_access">Check Root access</string>
+    <string name="root_disabled">Root use disabled</string>
+    <string name="root_failed">Root command failed (exit code %1$d)\nCheck Root access</string>
+    <string name="root_namespace_failed">Cannot access the global mount namespace\nCheck Root manager settings</string>
+    <string name="root_not_authorized">Not authorized</string>
+    <string name="root_required">Authorize Root first</string>
+    <string name="root_timeout">Root request timed out\nCheck your Root manager</string>
+
+    <!-- 外观和语言 -->
+    <string name="appearance_and_language">Appearance and language</string>
+    <string name="display_mode">Display mode</string>
+    <string name="follow_system">Follow system</string>
+    <string name="theme_color">Theme color</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="custom">Custom</string>
+    <string name="custom_color">Custom color</string>
+    <string name="language">Language</string>
+    <string name="language_unavailable">Cannot change language on this device</string>
+
+    <!-- 应用更新 -->
+    <string name="updates">Updates</string>
+    <string name="update_auto">Check for updates on startup</string>
+    <string name="update_available">Update available</string>
+    <string name="update_channel">Update channel</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking for updates</string>
+    <string name="update_downloading">Downloading update</string>
+    <string name="update_empty">No updates available</string>
+    <string name="update_expired">Update expired\nDownload it again</string>
+    <string name="update_failed">Could not check for updates</string>
+    <string name="update_install">Download and install</string>
+    <string name="update_install_failed">Could not open the installer</string>
+    <string name="update_invalid">Package verification failed</string>
+    <string name="update_permission">Allow installs from this app</string>
+    <string name="update_release">Release</string>
+
+    <!-- 曲目资源 -->
+    <string name="resources_auto">Auto-update resources</string>
+    <string name="resources_available">Resource update available</string>
+    <string name="resources_category">Song resources</string>
+    <string name="resources_check">Check for resource updates</string>
+    <string name="resources_confirm">Update song resources to %1$s?</string>
+    <string name="resources_current">Resources are up to date</string>
+    <string name="resources_failed">Could not fetch resources</string>
+    <string name="resources_missing">Not downloaded</string>
+    <string name="resources_updated">Resources updated to %1$s</string>
+    <string name="resources_updating">Updating resources</string>
+    <string name="resources_version">Resource version</string>
+
+    <!-- 关于 -->
+    <string name="about">About</string>
+    <string name="app_version">Version</string>
+    <string name="repository">Repository</string>
+    <string name="browser_unavailable">Could not open link</string>
+</resources>

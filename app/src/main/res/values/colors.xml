@@ -1,0 +1,8 @@
+<resources>
+    <color name="app_accent">#0067E6</color>
+    <color name="app_background">#F3F4F6</color>
+    <color name="app_button">#E8F1FF</color>
+
+    <!-- ColorOS 主题色配置，透明值表示未设置 -->
+    <color name="couiSingleFirstNormal">#00000000</color>
+</resources>
