@@ -3,6 +3,8 @@ name: CI Build
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
   workflow_call:
     secrets:
       APK_SIGNING_KEY:
@@ -15,6 +17,8 @@ on:
 permissions:
   contents: read
 
+concurrency: apk-${{ github.workflow }}-${{ github.ref }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,6 +27,15 @@ jobs:
       unsigned-id: ${{ steps.unsigned.outputs.artifact-id }}
       checksums: ${{ steps.checksum.outputs.sha256 }}
     steps:
+      - name: Check signing key
+        if: &signing github.ref == 'refs/heads/main' && github.repository == 'wsd233/ArcSaveEditor'
+        env:
+          KEY_READY: ${{ secrets.APK_SIGNING_KEY != '' }}
+        run: |
+          if [[ "$KEY_READY" != true ]]; then
+            echo "::error::Missing APK_SIGNING_KEY"
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -53,24 +66,28 @@ jobs:
           echo 'sha256<<EOF' >> "$GITHUB_OUTPUT"
           sha256sum *-arm64-unsigned.apk *-universal-unsigned.apk | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
           echo 'EOF' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          archive: false
+          path: ${{ steps.package.outputs.directory }}/*-source.zip
+          if-no-files-found: error
       - id: unsigned
+        if: *signing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unsigned-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ steps.package.outputs.directory }}/*-unsigned.apk
           retention-days: 1
           if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          archive: false
-          path: ${{ steps.package.outputs.directory }}/*-source.zip
-          if-no-files-found: error
 
   sign:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.repository == 'wsd233/ArcSaveEditor'
+    if: *signing
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
     outputs:
       signed-ids: ${{ steps.arm64.outputs.artifact-id }},${{ steps.universal.outputs.artifact-id }}
     steps:
@@ -87,6 +104,12 @@ jobs:
           artifact-ids: ${{ needs.build.outputs.unsigned-id }}
           merge-multiple: true
           path: staging
+      - name: Delete unsigned APK artifact
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.build.outputs.unsigned-id }}
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
       - name: Check APK checksums, packages and alignment
         working-directory: staging
         env:
@@ -133,7 +156,6 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'wsd233/ArcSaveEditor'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency: publish-ci
     permissions:
       actions: read
       contents: write

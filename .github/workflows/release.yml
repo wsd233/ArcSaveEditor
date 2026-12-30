@@ -33,7 +33,7 @@ jobs:
   build:
     needs: preflight
     permissions:
-      actions: read
+      actions: write
       contents: write
     uses: ./.github/workflows/build.yml
     secrets:

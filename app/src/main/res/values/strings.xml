@@ -65,7 +65,7 @@
     <string name="save_context_invalid">The SELinux file label could not be verified</string>
     <string name="save_duplicate_score">The save contains multiple scores for the same chart</string>
     <string name="save_file_failed">Could not save the file</string>
-    <string name="save_invalid">Invalid ST3 save</string>
+    <string name="save_invalid">Invalid st3 save</string>
     <string name="save_invalid_clear">Clear records are incomplete or do not match the scores</string>
     <string name="save_invalid_score">A score has missing or invalid fields</string>
     <string name="save_invalid_version">The save version is missing or invalid</string>
@@ -92,7 +92,7 @@
     <string name="export_forget">Forget export folder</string>
     <string name="export_logs">Export logs</string>
     <string name="export_occupied">Filename already in use</string>
-    <string name="export_scores">Export scores</string>
+    <string name="export_save">Export save</string>
     <string name="export_success">Export successful</string>
     <string name="export_suffix">Choose a folder that supports files without extensions</string>
     <string name="export_verify_failed">Export verification failed</string>
@@ -159,7 +159,7 @@
     <string name="merge_conflicts">View conflicting scores</string>
     <string name="merge_conflicts_title">Conflicting scores</string>
     <string name="merge_dest_editor">View and edit scores</string>
-    <string name="merge_dest_file">Export as an ST3 file</string>
+    <string name="merge_dest_file">Export as an st3 file</string>
     <string name="merge_dest_game">Write to a game</string>
     <string name="merge_game_done">Saved to %1$s\nAdded %2$d, updated %3$d</string>
     <string name="merge_keep_first">Keep first save</string>

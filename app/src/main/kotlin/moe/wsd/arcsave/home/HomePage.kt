@@ -121,7 +121,7 @@ internal fun EditorSession.HomeContent(
                     }
                     item {
                         PageArrow(
-                            title = localized(R.string.export_scores),
+                            title = localized(R.string.export_save),
                             enabled = data != null && !busy,
                             onClick = { data?.let(::requestSaveExport) },
                         )
@@ -135,9 +135,12 @@ internal fun EditorSession.HomeContent(
                     }
                     if (gameState.hasVerifiedRoot && gameState.hasSelectedGame) {
                         item {
+                            // 恢复前台复核权限时只暂停点击
+                            val checkingRoot = gameState.pendingRequest == RootRequest.RESUME
                             PageArrow(
                                 title = localized(R.string.write_to_game),
-                                enabled = canWriteWorking,
+                                enabled = if (checkingRoot) workingSaveReady else canWriteWorking,
+                                tapEnabled = !checkingRoot,
                                 onClick = { writeCurrentGame() },
                             )
                         }

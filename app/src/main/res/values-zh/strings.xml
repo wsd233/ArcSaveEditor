@@ -63,7 +63,7 @@
     <string name="save_context_invalid">SELinux 文件标签校验失败</string>
     <string name="save_duplicate_score">存档中同一谱面有多条成绩</string>
     <string name="save_file_failed">存档保存失败</string>
-    <string name="save_invalid">无效的 ST3 存档</string>
+    <string name="save_invalid">无效的 st3 存档</string>
     <string name="save_invalid_clear">通关记录不完整或与成绩不匹配</string>
     <string name="save_invalid_score">成绩记录缺少必要字段或字段值无效</string>
     <string name="save_invalid_version">存档版本缺失或无效</string>
@@ -90,7 +90,7 @@
     <string name="export_forget">取消目录授权</string>
     <string name="export_logs">导出日志</string>
     <string name="export_occupied">文件名已被占用</string>
-    <string name="export_scores">导出成绩</string>
+    <string name="export_save">导出存档</string>
     <string name="export_success">导出成功</string>
     <string name="export_suffix">请选择支持无扩展名文件的目录</string>
     <string name="export_verify_failed">导出校验失败</string>
@@ -150,7 +150,7 @@
     <string name="merge_conflicts">查看冲突成绩</string>
     <string name="merge_conflicts_title">冲突成绩</string>
     <string name="merge_dest_editor">在成绩页查看和编辑</string>
-    <string name="merge_dest_file">导出为 ST3 文件</string>
+    <string name="merge_dest_file">导出为 st3 文件</string>
     <string name="merge_dest_game">写入指定游戏</string>
     <string name="merge_game_done">已写入 %1$s\n新增 %2$d 条，更新 %3$d 条</string>
     <string name="merge_keep_first">保留第一个存档</string>

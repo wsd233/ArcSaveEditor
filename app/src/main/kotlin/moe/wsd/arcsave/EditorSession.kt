@@ -42,12 +42,11 @@ internal class EditorSession(val activity: MainActivity, model: EditorViewModel)
     val busy
         get() = tasks.active != null || saves.installingGame
 
+    val workingSaveReady
+        get() = !busy && gameState.hasSelectedGame && saves.canWrite(gameState.target.key())
+
     val canWriteWorking
-        get() =
-            gameState.canUseGames &&
-                !busy &&
-                gameState.hasSelectedGame &&
-                saves.canWrite(gameState.target.key())
+        get() = gameState.canUseGames && workingSaveReady
 
     val installPermission = installPermissionLauncher()
     val pickers = SavePickers(this, model.files)

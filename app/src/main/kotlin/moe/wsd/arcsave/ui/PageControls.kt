@@ -239,9 +239,10 @@ internal fun PageArrow(
     selected: Boolean = false,
     startAction: (@Composable () -> Unit)? = null,
     endActions: (@Composable RowScope.() -> Unit)? = null,
+    tapEnabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val tap = Modifier.pageTap(enabled, onClick = onClick)
+    val tap = Modifier.pageTap(enabled && tapEnabled, onClick = onClick)
     if (endActions == null) {
         ArrowPreference(
             title = title,
