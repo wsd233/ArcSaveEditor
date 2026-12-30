@@ -65,11 +65,15 @@
 
 ### 1. 准备构建环境
 
-安装 [JDK 21](https://adoptium.net/temurin/releases/?version=21) 和 [Gradle 9.4.1](https://services.gradle.org/distributions/gradle-9.4.1-bin.zip)；下载 [Android SDK 命令行工具](https://developer.android.com/studio#command-tools)，将解压后的 `bin`、`lib` 等内容放进 SDK 根目录下的 `cmdline-tools/latest/`
+安装 [JDK 21](https://adoptium.net/temurin/releases/?version=21) 和 [Gradle 9.4.1](https://services.gradle.org/distributions/gradle-9.4.1-bin.zip)。项目未附带 Gradle Wrapper，构建时使用本机安装的 Gradle
+
+下载 [Android SDK 命令行工具](https://developer.android.com/studio#command-tools)，将解压后的 `bin`、`lib` 等内容放入 SDK 根目录下的 `cmdline-tools/latest/`
 
 ### 2. 配置环境变量
 
-配置 `JAVA_HOME` 和 `ANDROID_HOME`，分别指向指向 JDK 根目录和 Android SDK 根目录
+将 `JAVA_HOME` 和 `ANDROID_HOME` 分别指向 JDK 和 Android SDK 的根目录
+
+将 JDK 和 Gradle 的 `bin` 目录以及 Android SDK 的 `cmdline-tools/latest/bin` 目录加入 `PATH`
 
 确认 Gradle 版本为 `9.4.1`，Launcher JVM 为 `21`，且 `sdkmanager` 能正常输出版本号
 
@@ -94,8 +98,8 @@ git clone https://github.com/wsd233/ArcSaveEditor.git
 cd ArcSaveEditor
 gradle :app:assembleDebug
 ```
-构建好的apk位于 `app/build/outputs/apk/debug/app-debug.apk` ，本地构建的 APK 使用本机的调试签名，与本仓库使用的签名不同
 
+生成的 APK 位于 `app/build/outputs/apk/debug/app-debug.apk`，其使用本机的调试签名，与仓库发布的 APK 签名不同
 
 ## 许可证
 

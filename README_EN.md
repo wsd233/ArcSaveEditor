@@ -63,11 +63,15 @@
 
 ### 1. Set up the build tools
 
-Install [JDK 21](https://adoptium.net/temurin/releases/?version=21) and [Gradle 9.4.1](https://services.gradle.org/distributions/gradle-9.4.1-bin.zip). Download the [Android SDK Command-Line Tools](https://developer.android.com/studio#command-tools) and place the extracted contents, including `bin` and `lib`, in `cmdline-tools/latest/` under the SDK root.
+Install [JDK 21](https://adoptium.net/temurin/releases/?version=21) and [Gradle 9.4.1](https://services.gradle.org/distributions/gradle-9.4.1-bin.zip). The project has no Gradle Wrapper, so it uses your local Gradle installation.
+
+Download the [Android SDK Command-Line Tools](https://developer.android.com/studio#command-tools) and place the extracted contents, including `bin` and `lib`, in `cmdline-tools/latest/` under the SDK root.
 
 ### 2. Set the environment variables
 
 Set `JAVA_HOME` to the JDK root directory and `ANDROID_HOME` to the Android SDK root directory.
+
+Add the JDK and Gradle `bin` directories and the Android SDK’s `cmdline-tools/latest/bin` directory to `PATH`.
 
 Check that Gradle reports version `9.4.1`, the Launcher JVM is version `21` and `sdkmanager` prints its version.
 
@@ -93,7 +97,7 @@ cd ArcSaveEditor
 gradle :app:assembleDebug
 ```
 
-The APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. It uses your local debug signing key, which differs from the key used to sign APKs published in this repository.
+The APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. It uses your local debug key, so its signature differs from that of APKs published in this repository.
 
 ## License
 
