@@ -111,3 +111,4 @@ gradle :app:assembleDebug
 
 - [suqi8/coui](https://github.com/suqi8/coui) A ColorOS-styled UI library for Compose Multiplatform, based on [Miuix](https://github.com/compose-miuix-ui/miuix).
 - [wsd233/ArcAssets](https://github.com/wsd233/ArcAssets) 提供曲目数据和曲绘
+- [wsd233/OpenArcaeaArts](https://github.com/wsd233/OpenArcaeaArts/tree/clear-types-and-mini-grades) 提供通关类型和成绩评级图标

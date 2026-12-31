@@ -109,3 +109,4 @@ The APK is saved to `app/build/outputs/apk/debug/app-debug.apk`. It uses your lo
 
 - [suqi8/coui](https://github.com/suqi8/coui) is a ColorOS-styled UI library for Compose Multiplatform, based on [Miuix](https://github.com/compose-miuix-ui/miuix).
 - [wsd233/ArcAssets](https://github.com/wsd233/ArcAssets) provides song data and cover art.
+- [wsd233/OpenArcaeaArts](https://github.com/wsd233/OpenArcaeaArts/tree/clear-types-and-mini-grades) provides clear type and grade icons.
