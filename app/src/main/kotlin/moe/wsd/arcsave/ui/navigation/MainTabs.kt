@@ -11,8 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.unit.dp
 import io.github.suqi8.coui.kmp.basic.*
 import io.github.suqi8.coui.kmp.blur.*
 import io.github.suqi8.coui.kmp.effect.LocalMaterialBackdrop
@@ -144,14 +142,6 @@ internal fun EditorSession.MainTabs(
     val shellMaterial = rememberMaterialBackdropProvider(shellBackdrop)
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        snackbarHost = {
-            if (active) {
-                val ime = WindowInsets.ime.exclude(FloatingNavigationBarDefaults.bottomInsets())
-                // 底栏高度包含上边距，提示条与底栏间隔 12 dp
-                val shift = FloatingNavigationBarDefaults.VerticalOutSidePadding + 32.dp - 12.dp
-                MessageHost(Modifier.windowInsetsPadding(ime).offset(y = shift))
-            }
-        },
         bottomBar = {
             CompositionLocalProvider(LocalMaterialBackdrop provides shellMaterial) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
@@ -290,7 +280,6 @@ internal fun EditorSession.MainTabs(
                             )
                     },
                     hostPadding = shellPadding,
-                    overlays = { PageOverlays(active && interactive) },
                 ) { scope ->
                     when (page) {
                         MainTab.HOME ->

@@ -12,8 +12,8 @@ import moe.wsd.arcsave.games.*
 import moe.wsd.arcsave.save.cancelPendingRead
 import moe.wsd.arcsave.save.readSelectedTarget
 import moe.wsd.arcsave.scores.exitBatch
-import moe.wsd.arcsave.ui.close
 import moe.wsd.arcsave.ui.confirm
+import moe.wsd.arcsave.ui.dismiss
 
 internal class EditorNavigator(
     private val session: EditorSession,
@@ -36,9 +36,8 @@ internal class EditorNavigator(
     }
 
     fun onSystemBack() {
-        if (session.dialogs.modalVisible) {
-            session.dialogs.modal?.let { session.close(it.id) {} }
-        } else back()
+        val modal = session.dialogs.modal
+        if (modal == null) back() else session.dismiss(modal)
     }
 
     fun backIfCurrent(route: Route) {

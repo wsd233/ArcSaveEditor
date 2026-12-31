@@ -97,7 +97,6 @@ fun CouiPageScaffold(
     hostPadding: PaddingValues? = null,
     bottomBar: @Composable () -> Unit = {},
     floatingBar: Boolean = false,
-    overlays: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     floatingToolbar: @Composable () -> Unit = {},
@@ -166,12 +165,8 @@ fun CouiPageScaffold(
                 LocalPopupMaterialBlur provides popupBlur,
                 LocalPanelMaterialBlur provides popupBlur,
             ) {
-                Box(Modifier.fillMaxSize()) {
-                    content(scope)
-                    if (floatingBar)
-                        FloatingNavigationBarScrim(Modifier.align(Alignment.BottomCenter))
-                }
-                overlays()
+                content(scope)
+                if (floatingBar) FloatingNavigationBarScrim(Modifier.align(Alignment.BottomCenter))
             }
         }
     }
@@ -211,7 +206,6 @@ fun CouiPage(
     actions: @Composable RowScope.() -> Unit = {},
     topBarBottomContent: @Composable () -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
-    overlays: @Composable () -> Unit = {},
     content: LazyListScope.() -> Unit,
 ) {
     CouiPageScaffold(
@@ -224,7 +218,6 @@ fun CouiPage(
         actions = actions,
         topBarBottomContent = topBarBottomContent,
         listState = listState,
-        overlays = overlays,
     ) { scope ->
         CouiPageList(scope, state = listState, content = content)
     }

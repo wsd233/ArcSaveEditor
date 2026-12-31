@@ -41,10 +41,7 @@ internal fun EditorSession.setRootGranted(granted: Boolean) {
         catalogState.localIndex = Songlist()
         scores.showUnplayed = false
         clearGameDestination()
-        if (dialogs.modal?.requiresRoot == true) {
-            dialogs.modalVisible = false
-            dialogs.modal = null
-        }
+        dialogs.discard { it.requiresRoot }
     }
     catalogState.artwork.invalidate()
 }

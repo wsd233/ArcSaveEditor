@@ -32,7 +32,7 @@ internal fun <I> ActivityResultLauncher<I>.launchPicker(
         false
     }
 
-internal fun EditorSession.pickerUnavailable() = showMessage(localized(R.string.picker_unavailable))
+internal fun EditorSession.pickerUnavailable() = showMessage(R.string.picker_unavailable)
 
 internal enum class SaveInput {
     IMPORT,

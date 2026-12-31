@@ -23,13 +23,12 @@ private fun MergeCard(content: CardListGroupScope.() -> Unit) {
 }
 
 @Composable
-internal fun EditorSession.MergeSourcePage(isFirst: Boolean, onBack: () -> Unit, active: Boolean) {
+internal fun EditorSession.MergeSourcePage(isFirst: Boolean, onBack: () -> Unit) {
     val games = gameState.registered
     CouiPage(
         title = localized(if (isFirst) R.string.merge_pick_a else R.string.merge_pick_b),
         onBack = onBack,
         wide = isWideWindow(),
-        overlays = { PageOverlays(active) },
     ) {
         item("file") { MergeFileSourceCard(isFirst) }
         if (!gameState.hasVerifiedRoot) return@CouiPage
@@ -94,7 +93,6 @@ internal fun EditorSession.MergePage(
     onSource: (Boolean) -> Unit,
     onReview: (Boolean) -> Unit,
     onBack: () -> Unit,
-    active: Boolean,
     onEditorResult: () -> Unit,
 ) {
     val first = mergeState.sourceA
@@ -108,7 +106,6 @@ internal fun EditorSession.MergePage(
         title = localized(R.string.merge_saves),
         onBack = onBack,
         wide = isWideWindow(),
-        overlays = { PageOverlays(active) },
     ) {
         item("sources") { MergeSourcesCard(first, second, onSource) }
         if (first == null || second == null) return@CouiPage

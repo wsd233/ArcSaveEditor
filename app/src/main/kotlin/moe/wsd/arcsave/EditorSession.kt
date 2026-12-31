@@ -24,10 +24,7 @@ internal class EditorSession(val activity: MainActivity, model: EditorViewModel)
     val updates = UpdateState(model.savedState)
     val dialogs = DialogState()
     val gameState = GameState(activity, prefs)
-    val saves = SaveState(activity) {
-        dialogs.modalVisible = false
-        dialogs.modal = null
-    }
+    val saves = SaveState(activity) { dialogs.discard { it.writeConfirmation } }
     val catalog = GameCatalog(activity)
     val catalogState = CatalogState(gameState, saves, catalog)
     val tasks = EditorTasks(activity, model.executor, ::taskFailed)

@@ -100,6 +100,7 @@ internal fun EditorSession.confirmGameWrite(
         title,
         summary,
         requiresRoot = true,
+        writeConfirmation = true,
         panel = { WriteTarget(game, force, request.fullRestore) { force = it } },
     ) { id ->
         WriteButtons(id, context, R.string.ok) { confirmAgain(request, force) }
@@ -155,6 +156,7 @@ private fun EditorSession.confirmAgain(request: WriteRequest, force: Boolean) {
     openModal(
         localized(question),
         requiresRoot = true,
+        writeConfirmation = true,
         panel = { WriteTarget(request.game, force, request.fullRestore) },
     ) { id ->
         WriteButtons(id, request.context, action) { acceptWrite(request, force) }

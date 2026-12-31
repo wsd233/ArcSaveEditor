@@ -5,7 +5,6 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -44,9 +43,9 @@ private fun EditorSession.openRepository() {
     try {
         activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(AppUpdates.REPOSITORY_URL)))
     } catch (_: android.content.ActivityNotFoundException) {
-        showMessage(localized(R.string.browser_unavailable))
+        showMessage(R.string.browser_unavailable)
     } catch (_: SecurityException) {
-        showMessage(localized(R.string.browser_unavailable))
+        showMessage(R.string.browser_unavailable)
     }
 }
 

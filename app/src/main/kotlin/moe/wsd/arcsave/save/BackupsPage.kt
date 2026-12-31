@@ -53,7 +53,6 @@ internal fun BackupsPage(
     onExport: (List<String>, Uri) -> Unit,
     onPickerUnavailable: () -> Unit,
     onDelete: (List<String>, () -> Unit) -> Unit,
-    overlays: @Composable () -> Unit,
 ) {
     var entries by remember { mutableStateOf<List<SaveFiles.Backup>?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -154,7 +153,6 @@ internal fun BackupsPage(
         wide = isWideWindow(),
         listState = state,
         onBack = if (editing) null else onBack,
-        overlays = overlays,
         navigationOverride =
             if (editing) {
                 {

@@ -15,7 +15,6 @@ import moe.wsd.arcsave.merge.rememberSummary
 import moe.wsd.arcsave.save.*
 import moe.wsd.arcsave.scores.*
 import moe.wsd.arcsave.ui.MessageScaffold
-import moe.wsd.arcsave.ui.PageOverlays
 
 @Composable
 internal fun EditorSession.EditorNavigation() {
@@ -84,10 +83,9 @@ private fun EditorSession.mainEntries(
         )
     }
     entries.entry<Route.Backups> { route ->
-        val active = navigator.currentRoute == route
         BackupsPage(
             directory = saves.backupDir,
-            active = active,
+            active = navigator.currentRoute == route,
             busy = busy,
             modalVisible = dialogs.modalVisible,
             canCreate = saves.working != null,
@@ -99,7 +97,6 @@ private fun EditorSession.mainEntries(
             onExport = ::exportBackups,
             onPickerUnavailable = ::pickerUnavailable,
             onDelete = ::deleteBackups,
-            overlays = { PageOverlays(active) },
         )
     }
 }
@@ -135,7 +132,6 @@ private fun EditorSession.mergeEntries(
             onSource = { isFirst -> navigator.openMergeSource(route, isFirst) },
             onReview = { manual -> navigator.openMergeReview(route, manual) },
             onBack = navigator::back,
-            active = navigator.currentRoute == route,
             onEditorResult = { navigator.finishMerge(route) },
         )
     }
@@ -161,7 +157,6 @@ private fun EditorSession.mergeEntries(
         MergeSourcePage(
             isFirst = route.slotA,
             onBack = navigator::back,
-            active = navigator.currentRoute == route,
         )
     }
 }

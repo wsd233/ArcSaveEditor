@@ -191,7 +191,7 @@ internal fun EditorSession.offerUpdate(initial: UpdateApk? = null) {
         localized(R.string.update_log),
         panel = { id ->
             LaunchedEffect(id) {
-                if (apk == null && updates.updateCheck == null && dialogs.modalVisible)
+                if (apk == null && updates.updateCheck == null && dialogs.isOpen(id))
                     checkManualUpdate(id) { apk = it }
             }
             UpdateNotes(apk) { progress }
@@ -209,7 +209,7 @@ internal fun EditorSession.offerUpdate(initial: UpdateApk? = null) {
             positiveEnabled = apk != null && !busy && progress == null,
         ) {
             val target = apk ?: return@DialogButtons
-            if (busy || progress != null || !dialogs.modalVisible) return@DialogButtons
+            if (busy || progress != null || !dialogs.isOpen(id)) return@DialogButtons
             progress = 0
             downloadUpdate(id, target) { progress = it }
         }

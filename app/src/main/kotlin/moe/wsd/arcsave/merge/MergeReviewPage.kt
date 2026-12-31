@@ -174,7 +174,6 @@ internal fun EditorSession.MergeReviewPage(
                 label = localized(R.string.search_song),
             )
         },
-        overlays = { PageOverlays(active) },
     ) { scope ->
         Box(Modifier.fillMaxSize()) {
             if (search.isContentVisible)

@@ -129,7 +129,6 @@ internal fun EditorSession.SongPage(
                 backgroundColor = COUITheme.colorScheme.bar.copy(alpha = 1f),
             )
         },
-        overlays = { PageOverlays(active) },
     ) { scope ->
         CouiPageList(scope, state = listState) {
             for (row in rows) {

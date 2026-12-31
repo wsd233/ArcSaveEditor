@@ -14,8 +14,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.state.ToggleableState
 import io.github.suqi8.coui.kmp.basic.*
 import io.github.suqi8.coui.kmp.icon.COUIIcons
@@ -73,7 +71,6 @@ internal fun EditorSession.GameSelectionPage(
         wide = isWideWindow(),
         listState = state,
         floatingBar = true,
-        overlays = { PageOverlays(active) },
         navigationOverride =
             if (editing) {
                 {
@@ -229,7 +226,7 @@ internal fun EditorSession.AddGamePage(
                         it.target.user.toString() == debounced.trim()
                 }
         }
-    BackHandler(enabled = active && searching) {
+    BackHandler(enabled = active && searching && !dialogs.modalVisible) {
         searching = false
         query = ""
     }
@@ -267,7 +264,6 @@ internal fun EditorSession.AddGamePage(
                 label = localized(R.string.search_apps),
             )
         },
-        overlays = { PageOverlays(active) },
     ) { scope ->
         Box(Modifier.fillMaxSize()) {
             if (!showingResults) {
