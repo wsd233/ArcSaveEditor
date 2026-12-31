@@ -32,24 +32,22 @@ internal fun EditorSession.HomeContent(
         item("home_top") {
             Column {
                 if (gameState.hasVerifiedRoot) {
-                    val target = gameState.target
+                    val target = gameState.target.takeIf { gameState.hasSelectedGame }
                     Card(cardModifier) {
                         CardListGroup {
                             item {
-                                PageArrow(
+                                GameRow(
+                                    game = target,
                                     title = localized(R.string.active_game),
                                     summary =
-                                        if (gameState.hasSelectedGame)
+                                        if (target != null)
                                             gameLabel(target) + "\n" + gameSubtitle(target)
                                         else localized(R.string.no_game_selected),
                                     enabled = !busy,
-                                    startAction = {
-                                        if (gameState.hasSelectedGame) GameIcon(target)
-                                    },
                                     onClick = onGames,
                                 )
                             }
-                            if (gameState.hasSelectedGame) {
+                            if (target != null) {
                                 item {
                                     PageArrow(
                                         title = localized(R.string.save_diagnostics),

@@ -5,29 +5,22 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.unit.dp
 import io.github.suqi8.coui.kmp.basic.*
 import io.github.suqi8.coui.kmp.icon.COUIIcons
 import io.github.suqi8.coui.kmp.icon.basic.Check
 import io.github.suqi8.coui.kmp.icon.extended.Delete
-import io.github.suqi8.coui.kmp.icon.extended.GridView
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -146,11 +139,10 @@ internal fun EditorSession.GameSelectionPage(
                     Card(cardModifier) {
                         CardListGroup {
                             item {
-                                BasicComponent(
+                                GameRow(
+                                    game = game,
                                     title = gameLabel(game),
-                                    summary = gameSubtitle(game),
                                     selected = current && !editing,
-                                    startAction = { GameIcon(game) },
                                     endActions = {
                                         AnimatedContent(
                                             targetState = editing,
@@ -181,7 +173,6 @@ internal fun EditorSession.GameSelectionPage(
                                         }
                                     },
                                     enabled = selectable,
-                                    onClick = null,
                                     modifier =
                                         Modifier.pageTap(
                                             enabled = selectable,
@@ -323,12 +314,12 @@ private fun EditorSession.appChoices(
             Card(cardModifier) {
                 CardListGroup {
                     item {
-                        PageArrow(
+                        GameRow(
+                            game = app.target,
                             title = app.label,
                             summary = gameSubtitle(app.target, app.version),
                             selected = added,
                             enabled = !added && !busy,
-                            startAction = { GameIcon(app.target) },
                             onClick = { onAdd(app.target, app.label) },
                             endActions = {
                                 if (added)
@@ -344,29 +335,3 @@ private fun EditorSession.appChoices(
             }
         }
     }
-
-@Composable
-internal fun EditorSession.GameIcon(game: RootAccess.Target) {
-    if (!gameState.hasVerifiedRoot) return
-    val archive = gameState.metadata[game.key()]?.archive
-    val bitmap =
-        key(game.key(), archive) {
-            produceState<ImageBitmap?>(null) {
-                    value = gameState.icons.load(game, archive)?.asImageBitmap()
-                }
-                .value
-        }
-    if (bitmap != null)
-        Image(
-            bitmap,
-            contentDescription = null,
-            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
-        )
-    else
-        Icon(
-            COUIIcons.GridView,
-            contentDescription = null,
-            modifier = Modifier.size(48.dp),
-            tint = COUITheme.colorScheme.labelSecondary,
-        )
-}

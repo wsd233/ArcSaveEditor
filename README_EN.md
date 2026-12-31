@@ -69,7 +69,7 @@ Download the [Android SDK Command-Line Tools](https://developer.android.com/stud
 
 ### 2. Set the environment variables
 
-Set `JAVA_HOME` to the JDK root directory and `ANDROID_HOME` to the Android SDK root directory.
+Set `ANDROID_HOME` to the Android SDK root directory.
 
 Add the JDK and Gradle `bin` directories and the Android SDK’s `cmdline-tools/latest/bin` directory to `PATH`.
 

@@ -12,9 +12,8 @@ import io.github.suqi8.coui.kmp.preference.MarkPreference
 import io.github.suqi8.coui.kmp.theme.COUITheme
 import moe.wsd.arcsave.EditorSession
 import moe.wsd.arcsave.R
-import moe.wsd.arcsave.games.GameIcon
+import moe.wsd.arcsave.games.GameRow
 import moe.wsd.arcsave.games.gameLabel
-import moe.wsd.arcsave.games.gameSubtitle
 import moe.wsd.arcsave.scores.SaveModel
 import moe.wsd.arcsave.ui.*
 
@@ -38,13 +37,9 @@ internal fun EditorSession.MergeSourcePage(isFirst: Boolean, onBack: () -> Unit,
         items(games, key = { it.key() }) { game ->
             MergeCard {
                 item {
-                    PageArrow(
-                        title = gameLabel(game),
-                        summary = gameSubtitle(game),
-                        startAction = { GameIcon(game) },
-                        enabled = !busy,
-                        onClick = { loadGameSource(game, isFirst) },
-                    )
+                    GameRow(game, gameLabel(game), enabled = !busy) {
+                        loadGameSource(game, isFirst)
+                    }
                 }
             }
         }
@@ -233,12 +228,11 @@ private fun EditorSession.MergeDestinationCard(showGames: Boolean) {
         if (showGames && mergeState.destination == MergeDestination.GAME) {
             item {
                 val selectedGame = saves.mergeGame
-                PageArrow(
+                GameRow(
+                    game = selectedGame,
                     title =
                         selectedGame?.let { gameLabel(it) }
                             ?: localized(R.string.merge_choose_game),
-                    summary = selectedGame?.let { gameSubtitle(it) },
-                    startAction = { if (selectedGame != null) GameIcon(selectedGame) },
                     enabled = canWriteWorking,
                     onClick = { chooseMergeTarget() },
                 )

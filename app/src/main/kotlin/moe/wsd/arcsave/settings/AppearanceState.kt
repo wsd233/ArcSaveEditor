@@ -15,7 +15,7 @@ internal enum class ThemeMode(val code: Int, val label: Int) {
 
 internal enum class AppLanguage(val tag: String, val label: String? = null) {
     SYSTEM(""),
-    CHINESE("zh-CN", "中文"),
+    CHINESE("zh-CN", "简体中文"),
     ENGLISH("en", "English"),
 }
 

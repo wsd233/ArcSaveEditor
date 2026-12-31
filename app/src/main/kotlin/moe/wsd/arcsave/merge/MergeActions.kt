@@ -70,12 +70,7 @@ internal fun EditorSession.chooseMergeTarget() {
         panel = { id ->
             PageColumn {
                 items(games, key = { it.key() }) { game ->
-                    PageArrow(
-                        title = gameLabel(game),
-                        summary = gameSubtitle(game),
-                        startAction = { GameIcon(game) },
-                        enabled = !busy,
-                    ) {
+                    GameRow(game, gameLabel(game), enabled = !busy) {
                         close(id) { loadMergeTarget(game) }
                     }
                 }

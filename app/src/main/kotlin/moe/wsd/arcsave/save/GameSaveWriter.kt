@@ -32,20 +32,7 @@ private fun EditorSession.WriteTarget(
     ) {
         Card(Modifier.fillMaxWidth()) {
             CardListGroup {
-                item {
-                    BasicComponent(startAction = { GameIcon(game) }) {
-                        Text(
-                            gameLabel(game),
-                            style = COUITheme.textStyles.headlineXS,
-                            color = COUITheme.colorScheme.labelPrimary,
-                        )
-                        Text(
-                            gameSubtitle(game),
-                            style = COUITheme.textStyles.bodyS,
-                            color = COUITheme.colorScheme.labelSecondary,
-                        )
-                    }
-                }
+                item { GameRow(game, gameLabel(game)) }
                 if (changeForce != null) {
                     item {
                         PageSwitch(

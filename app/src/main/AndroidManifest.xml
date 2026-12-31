@@ -10,7 +10,7 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@mipmap/arcaea_user_icon"
+        android:icon="@mipmap/ic_launcher"
         android:label="ArcSaveEditor"
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"

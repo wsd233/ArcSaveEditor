@@ -236,7 +236,6 @@ internal fun PageArrow(
     title: String,
     summary: String? = null,
     enabled: Boolean = true,
-    selected: Boolean = false,
     startAction: (@Composable () -> Unit)? = null,
     endActions: (@Composable RowScope.() -> Unit)? = null,
     tapEnabled: Boolean = true,
@@ -247,7 +246,6 @@ internal fun PageArrow(
         ArrowPreference(
             title = title,
             summary = summary,
-            selected = selected,
             enabled = enabled,
             startAction = startAction,
             modifier = tap,
@@ -256,7 +254,6 @@ internal fun PageArrow(
         ArrowPreference(
             title = title,
             summary = summary,
-            selected = selected,
             enabled = enabled,
             startAction = startAction,
             modifier = tap,

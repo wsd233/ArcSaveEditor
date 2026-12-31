@@ -71,7 +71,7 @@
 
 ### 2. 配置环境变量
 
-将 `JAVA_HOME` 和 `ANDROID_HOME` 分别指向 JDK 和 Android SDK 的根目录
+将 `ANDROID_HOME` 指向 Android SDK 根目录
 
 将 JDK 和 Gradle 的 `bin` 目录以及 Android SDK 的 `cmdline-tools/latest/bin` 目录加入 `PATH`
 
