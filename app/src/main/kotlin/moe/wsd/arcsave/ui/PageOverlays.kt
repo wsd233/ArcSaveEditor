@@ -66,6 +66,7 @@ internal fun EditorSession.openModal(
     buttons: @Composable (Long) -> Unit,
 ) {
     if (requiresRoot && !gameState.canUseGames) return
+    dialogs.modal?.let { close(it.id) {} }
     dialogs.modal =
         Modal(++dialogs.modalCounter, title, summary, requiresRoot, panel, onClose, buttons)
     dialogs.modalVisible = true

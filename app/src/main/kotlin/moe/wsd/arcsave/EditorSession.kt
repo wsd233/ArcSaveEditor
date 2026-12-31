@@ -7,7 +7,6 @@ import androidx.annotation.PluralsRes
 import androidx.compose.runtime.*
 import moe.wsd.arcsave.catalog.*
 import moe.wsd.arcsave.games.*
-import moe.wsd.arcsave.io.EditorTask
 import moe.wsd.arcsave.io.EditorTasks
 import moe.wsd.arcsave.save.*
 import moe.wsd.arcsave.scores.ScoreState
@@ -40,7 +39,7 @@ internal class EditorSession(val activity: MainActivity, model: EditorViewModel)
         private set
 
     val busy
-        get() = tasks.active != null || saves.installingGame
+        get() = tasks.active || saves.installingGame || updates.download != null
 
     val workingSaveReady
         get() = !busy && gameState.hasSelectedGame && saves.canWrite(gameState.target.key())
@@ -81,8 +80,8 @@ internal class EditorSession(val activity: MainActivity, model: EditorViewModel)
     fun quantity(@PluralsRes id: Int, count: Int, vararg args: Any): String =
         (uiResources ?: activity.resources).getQuantityString(id, count, count, *args)
 
-    fun <T> job(work: () -> T, task: EditorTask = EditorTask.GENERAL, done: (T) -> Unit) {
-        if (!saves.installingGame) tasks.submit(work, task, done)
+    fun <T> job(work: () -> T, done: (T) -> Unit) {
+        if (!busy) tasks.submit(work, done)
     }
 
     private fun taskFailed(error: Exception) {

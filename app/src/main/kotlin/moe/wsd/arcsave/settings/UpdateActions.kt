@@ -5,23 +5,20 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.core.os.bundleOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.lifecycleScope
-import io.github.suqi8.coui.kmp.layout.DialogButtonBar
-import io.github.suqi8.coui.kmp.layout.DialogButtonBarAction
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import moe.wsd.arcsave.BuildConfig
 import moe.wsd.arcsave.EditorSession
 import moe.wsd.arcsave.R
 import moe.wsd.arcsave.catalog.OnlineCatalog
-import moe.wsd.arcsave.io.EditorTask
+import moe.wsd.arcsave.ui.DialogButtons
 import moe.wsd.arcsave.ui.close
 import moe.wsd.arcsave.ui.openModal
 import moe.wsd.arcsave.ui.showMessage
@@ -51,8 +48,8 @@ internal enum class ResourceAction(val label: Int) {
 internal class UpdateState(private val savedState: SavedStateHandle) {
     var updateChannel by mutableStateOf(UpdateChannel.RELEASE)
     var autoCheck by mutableStateOf(false)
-    var checkingManually by mutableStateOf(false)
-    var updateCheck: kotlinx.coroutines.Job? = null
+    var updateCheck: Job? = null
+    var download by mutableStateOf<Job?>(null)
     var availableUpdate by mutableStateOf<UpdateApk?>(null)
     var autoResources by mutableStateOf(true)
     var resourceOffer by mutableStateOf<OnlineCatalog.Revision?>(null)
@@ -129,66 +126,92 @@ private fun EditorSession.openInstaller(file: File) {
 
 internal fun EditorSession.cancelUpdateCheck() {
     updates.updateCheck?.cancel()
-    updates.checkingManually = false
+    updates.updateCheck = null
     updates.availableUpdate = null
 }
 
-internal fun EditorSession.checkUpdate(automatic: Boolean = false) {
-    cancelUpdateCheck()
+internal fun EditorSession.checkUpdate(onResult: (Result<UpdateApk?>) -> Unit) {
     val channel = updates.updateChannel
-    updates.checkingManually = !automatic
     updates.updateCheck =
         activity.lifecycleScope.launch {
             val result =
-                withContext(Dispatchers.IO) { runCatching { AppUpdates.latest(channel) } }
-            updates.checkingManually = false
-            result
-                .onFailure { if (!automatic) updateFailed(it) }
-                .onSuccess { apk ->
-                    if (
-                        apk != null &&
-                            UpdatePolicy.newer(
-                                BuildConfig.VERSION_NAME,
-                                apk.version,
-                                BuildConfig.CI_RUN_NUMBER,
-                                apk.run,
-                            )
-                    ) {
-                        updates.availableUpdate = apk
-                    } else if (!automatic) showMessage(R.string.update_empty)
-                }
+                withContext(Dispatchers.IO) { runCatching { AppUpdates.check(channel) } }
+            updates.updateCheck = null
+            onResult(result)
         }
 }
 
-private fun EditorSession.updateFailed(error: Throwable) {
-    showMessage(if (error is InvalidUpdate) R.string.update_invalid else R.string.update_failed)
+private fun EditorSession.updateFailed(error: Throwable, fallback: Int) {
+    showMessage(if (error is InvalidUpdate) R.string.update_invalid else fallback)
 }
 
-internal fun EditorSession.offerUpdate(apk: UpdateApk) {
-    openModal(localized(R.string.update_available), "ArcSaveEditor ${apk.label}") { id ->
-        DialogButtonBar(
-            negative =
-                DialogButtonBarAction(localized(R.string.cancel), onClick = { close(id) {} }),
-            positive =
-                DialogButtonBarAction(
-                    localized(R.string.update_install),
-                    recommended = true,
-                    onClick = {
-                        close(id) {
-                            job(
-                                {
-                                    runCatching {
-                                        AppUpdates.download(activity.applicationContext, apk)
-                                    }
-                                },
-                                task = EditorTask.DOWNLOAD_UPDATE,
-                            ) {
-                                it.onFailure(::updateFailed).onSuccess(::installUpdate)
-                            }
+private fun EditorSession.checkManualUpdate(id: Long, onUpdate: (UpdateApk) -> Unit) {
+    checkUpdate { result ->
+        val update = result.getOrNull()
+        if (update != null) onUpdate(update)
+        else close(id) {
+            val error = result.exceptionOrNull()
+            if (error == null) showMessage(R.string.update_empty)
+            else updateFailed(error, R.string.update_failed)
+        }
+    }
+}
+
+private fun EditorSession.downloadUpdate(id: Long, apk: UpdateApk, onProgress: (Int) -> Unit) {
+    updates.download =
+        activity.lifecycleScope.launch {
+            var pending: File? = null
+            try {
+                val result =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            AppUpdates.download(activity.applicationContext, apk, onProgress)
+                        }.onSuccess { pending = it }
+                    }
+                updates.download = null
+                close(id) {
+                    result
+                        .onFailure { updateFailed(it, R.string.update_download_failed) }
+                        .onSuccess {
+                            pending = null
+                            installUpdate(it)
                         }
-                    },
-                ),
-            modifier = Modifier.fillMaxWidth(),
-        )
+                }
+            } finally {
+                pending?.let { withContext(NonCancellable + Dispatchers.IO) { it.delete() } }
+            }
+        }
+}
+
+internal fun EditorSession.offerUpdate(initial: UpdateApk? = null) {
+    cancelUpdateCheck()
+    var apk by mutableStateOf(initial)
+    var progress by mutableStateOf<Int?>(null)
+    openModal(
+        localized(R.string.update_log),
+        panel = { id ->
+            LaunchedEffect(id) {
+                if (apk == null && updates.updateCheck == null && dialogs.modalVisible)
+                    checkManualUpdate(id) { apk = it }
+            }
+            UpdateNotes(apk) { progress }
+        },
+        onClose = {
+            cancelUpdateCheck()
+            updates.download?.cancel()
+            updates.download = null
+        },
+    ) { id ->
+        DialogButtons(
+            localized(R.string.cancel),
+            localized(R.string.update_install),
+            { close(id) {} },
+            positiveEnabled = apk != null && !busy && progress == null,
+        ) {
+            val target = apk ?: return@DialogButtons
+            if (busy || progress != null || !dialogs.modalVisible) return@DialogButtons
+            progress = 0
+            downloadUpdate(id, target) { progress = it }
+        }
     }
 }

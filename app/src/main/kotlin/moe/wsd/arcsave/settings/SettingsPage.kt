@@ -23,7 +23,6 @@ import moe.wsd.arcsave.R
 import moe.wsd.arcsave.games.requestPermission
 import moe.wsd.arcsave.games.setRootGranted
 import moe.wsd.arcsave.home.notifyResult
-import moe.wsd.arcsave.io.EditorTask
 import moe.wsd.arcsave.save.editBackupLimit
 import moe.wsd.arcsave.ui.*
 import moe.wsd.arcsave.ui.theme.AccentMode
@@ -213,21 +212,18 @@ internal fun EditorSession.SettingsContent(scope: CouiPageContentScope, state: L
                             checked = updates.autoCheck,
                         ) { enabled ->
                             updates.autoCheck = enabled
-                            if (!enabled && !updates.checkingManually) cancelUpdateCheck()
+                            if (!enabled) cancelUpdateCheck()
                             prefs.edit().putBoolean("autoCheckUpdates", enabled).apply()
                         }
                     }
                     item {
                         PageArrow(
                             title =
-                                when {
-                                    updates.checkingManually -> localized(R.string.update_checking)
-                                    tasks.active == EditorTask.DOWNLOAD_UPDATE ->
-                                        localized(R.string.update_downloading)
-                                    else -> localized(R.string.update_check)
-                                },
-                            enabled = !busy && !updates.checkingManually,
-                            onClick = { checkUpdate() },
+                                if (updates.download != null)
+                                    localized(R.string.update_downloading)
+                                else localized(R.string.update_check),
+                            enabled = !busy,
+                            onClick = { offerUpdate() },
                         )
                     }
                 }

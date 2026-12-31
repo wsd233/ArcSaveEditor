@@ -6,11 +6,17 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.function.LongConsumer;
 
 public final class FileIO {
     private FileIO() {}
 
     public static void copy(InputStream from, OutputStream to, long limit) throws IOException {
+        copy(from, to, limit, null);
+    }
+
+    public static void copy(InputStream from, OutputStream to, long limit, LongConsumer progress)
+            throws IOException {
         byte[] buffer = new byte[16384];
         long total = 0;
         int count;
@@ -18,6 +24,7 @@ public final class FileIO {
             total += count;
             if (total > limit) throw new StorageException(Reason.FILE_TOO_LARGE);
             to.write(buffer, 0, count);
+            if (progress != null) progress.accept(total);
         }
     }
 

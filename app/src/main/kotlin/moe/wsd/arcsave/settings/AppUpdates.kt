@@ -9,7 +9,12 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.net.URL
+import java.util.concurrent.atomic.AtomicReference
 import javax.net.ssl.HttpsURLConnection
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
 import moe.wsd.arcsave.BuildConfig
 import moe.wsd.arcsave.io.FileIO
 import org.json.JSONArray
@@ -26,6 +31,7 @@ internal data class UpdateApk(
     val path: String,
     val digest: String?,
     val size: Long,
+    val notes: String,
 ) {
     val label
         get() = if (run == 0L) version else "$version (CI #$run)"
@@ -42,11 +48,41 @@ internal object AppUpdates {
     private const val LIMIT = 64L * 1024 * 1024
     private val ciTitle = Regex("CI #([1-9][0-9]*)")
 
-    private fun <T> request(path: String, binary: Boolean, consume: (InputStream) -> T): T {
+    private suspend fun <T> request(
+        path: String,
+        binary: Boolean,
+        onCancel: () -> Unit = {},
+        consume: (InputStream) -> T,
+    ): T = suspendCancellableCoroutine { continuation ->
+        val active = AtomicReference<HttpsURLConnection>()
+        // 读取取消时从另一个线程断开当前连接
+        continuation.invokeOnCancellation {
+            Dispatchers.IO.dispatch(continuation.context) {
+                onCancel()
+                active.get()?.disconnect()
+            }
+        }
+        continuation.resumeWith(
+            runCatching {
+                readResponse(path, binary, consume) {
+                    active.set(it)
+                    continuation.context.ensureActive()
+                }
+            }
+        )
+    }
+
+    private fun <T> readResponse(
+        path: String,
+        binary: Boolean,
+        consume: (InputStream) -> T,
+        onConnect: (HttpsURLConnection) -> Unit,
+    ): T {
         var url = URL(API + path)
         repeat(5) {
             val connection = url.openConnection() as HttpsURLConnection
             try {
+                onConnect(connection)
                 connection.instanceFollowRedirects = false
                 connection.useCaches = false
                 connection.connectTimeout = 12000
@@ -83,7 +119,7 @@ internal object AppUpdates {
         throw IOException()
     }
 
-    private fun json(path: String) =
+    private suspend fun json(path: String) =
         request(path, false) { input ->
             ByteArrayOutputStream().use { out ->
                 FileIO.copy(input, out, 2L * 1024 * 1024)
@@ -91,7 +127,7 @@ internal object AppUpdates {
             }
         }
 
-    private fun asset(items: JSONArray, run: Long, arm64: Boolean): UpdateApk? {
+    private fun asset(items: JSONArray, run: Long, arm64: Boolean, notes: String): UpdateApk? {
         val suffix = if (arm64) "-arm64.apk" else "-universal.apk"
         for (i in 0 until items.length()) {
             val item = items.getJSONObject(i)
@@ -109,12 +145,12 @@ internal object AppUpdates {
                     digest != null && !digest.matches(Regex("[0-9a-f]{64}"))
             )
                 throw InvalidUpdate()
-            return UpdateApk(version, run, "releases/assets/$id", digest, size)
+            return UpdateApk(version, run, "releases/assets/$id", digest, size, notes)
         }
         return null
     }
 
-    fun latest(channel: UpdateChannel): UpdateApk? {
+    suspend fun check(channel: UpdateChannel): UpdateApk? {
         val ci = channel == UpdateChannel.CI
         val release =
             try {
@@ -130,24 +166,44 @@ internal object AppUpdates {
                 title.groupValues[1].toLongOrNull() ?: throw InvalidUpdate()
             } else 0L
         val arm64 = Build.SUPPORTED_ABIS.firstOrNull() == "arm64-v8a"
-        return asset(release.getJSONArray("assets"), run, arm64)
+        val notes = if (release.isNull("body")) "" else release.getString("body").trim()
+        return asset(release.getJSONArray("assets"), run, arm64, notes)?.takeIf {
+            UpdatePolicy.newer(
+                BuildConfig.VERSION_NAME,
+                it.version,
+                BuildConfig.CI_RUN_NUMBER,
+                it.run,
+            )
+        }
     }
 
-    fun download(context: Context, apk: UpdateApk): File {
+    private suspend fun transfer(apk: UpdateApk, file: File, onProgress: (Int) -> Unit) {
+        val context = currentCoroutineContext()
+        request(apk.path, binary = true, onCancel = { file.delete() }) { input ->
+            context.ensureActive()
+            file.outputStream().use { output ->
+                FileIO.copy(input, output, apk.size) { bytes ->
+                    context.ensureActive()
+                    onProgress((bytes * 100 / apk.size).toInt())
+                }
+            }
+        }
+    }
+
+    suspend fun download(context: Context, apk: UpdateApk, onProgress: (Int) -> Unit): File {
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+        val previous = dir.listFiles()?.filter { it.name.endsWith(".apk") }
         val file = File.createTempFile("update-", ".apk", dir)
         try {
-            request(apk.path, true) { input ->
-                file.outputStream().use { FileIO.copy(input, it, apk.size) }
-            }
+            transfer(apk, file, onProgress)
+            currentCoroutineContext().ensureActive()
             if (
                 file.length() != apk.size || apk.digest != null && FileIO.sha256(file) != apk.digest
             )
                 throw InvalidUpdate()
             verify(context, file, apk.version)
-            dir.listFiles()
-                ?.filter { it != file && it.name.endsWith(".apk") }
-                ?.forEach { it.delete() }
+            currentCoroutineContext().ensureActive()
+            previous?.forEach { it.delete() }
             return file
         } catch (e: Exception) {
             file.delete()
