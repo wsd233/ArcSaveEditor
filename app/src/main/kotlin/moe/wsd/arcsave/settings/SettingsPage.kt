@@ -218,11 +218,18 @@ internal fun EditorSession.SettingsContent(scope: CouiPageContentScope, state: L
                     item {
                         PageArrow(
                             title =
-                                if (updates.download != null)
-                                    localized(R.string.update_downloading)
-                                else localized(R.string.update_check),
-                            enabled = !busy,
-                            onClick = { offerUpdate() },
+                                localized(
+                                    when {
+                                        updates.download != null -> R.string.update_downloading
+                                        updates.updateCheck != null -> R.string.update_checking
+                                        else -> R.string.update_check
+                                    }
+                                ),
+                            enabled =
+                                !busy &&
+                                    updates.updateCheck == null &&
+                                    updates.availableUpdate == null,
+                            onClick = { checkUpdate(manual = true) },
                         )
                     }
                 }

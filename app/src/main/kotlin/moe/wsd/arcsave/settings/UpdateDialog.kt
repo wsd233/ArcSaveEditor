@@ -25,7 +25,7 @@ private val bullet = Regex("^[-*+] +")
 private val link = Regex("""\[([^\]]+)]\([^)]+\)""")
 
 @Composable
-internal fun EditorSession.UpdateNotes(apk: UpdateApk?, progress: () -> Int?) {
+internal fun EditorSession.UpdateNotes(apk: UpdateApk, progress: () -> Int?) {
     var height by remember { mutableIntStateOf(0) }
     // 退出时固定当前高度
     val size =
@@ -33,20 +33,11 @@ internal fun EditorSession.UpdateNotes(apk: UpdateApk?, progress: () -> Int?) {
             Modifier.onSizeChanged { height = it.height }
                 .animateContentSize(couiSpring(response = 0.32f))
         else Modifier.height(with(LocalDensity.current) { height.toDp() }).clipToBounds()
-    Box(Modifier.fillMaxWidth().then(size)) {
-        if (apk == null) {
-            Box(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                RotatingProgressIndicator()
-            }
-        } else {
-            Column(Modifier.padding(horizontal = DialogDefaults.insideMargin.width)) {
-                UpdateStatus(apk, progress())
-                UpdateLog(apk)
-            }
-        }
+    Column(
+        Modifier.fillMaxWidth().then(size).padding(horizontal = DialogDefaults.insideMargin.width)
+    ) {
+        UpdateStatus(apk, progress())
+        UpdateLog(apk)
     }
 }
 

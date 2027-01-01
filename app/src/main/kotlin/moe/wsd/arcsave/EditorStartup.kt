@@ -35,7 +35,7 @@ internal fun EditorSession.start(firstLaunch: Boolean) {
         if (previouslyGranted)
             requestPermission(RootRequest.STARTUP, preserveWorking = !firstLaunch)
     }
-    if (updates.autoCheck && firstLaunch) checkUpdate { updates.availableUpdate = it.getOrNull() }
+    if (updates.autoCheck && firstLaunch) checkUpdate(manual = false)
 }
 
 private fun EditorSession.restorePreferences() {

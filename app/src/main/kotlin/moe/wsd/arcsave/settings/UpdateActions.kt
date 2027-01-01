@@ -48,7 +48,7 @@ internal enum class ResourceAction(val label: Int) {
 internal class UpdateState(private val savedState: SavedStateHandle) {
     var updateChannel by mutableStateOf(UpdateChannel.RELEASE)
     var autoCheck by mutableStateOf(false)
-    var updateCheck: Job? = null
+    var updateCheck by mutableStateOf<Job?>(null)
     var download by mutableStateOf<Job?>(null)
     var availableUpdate by mutableStateOf<UpdateApk?>(null)
     var autoResources by mutableStateOf(true)
@@ -130,31 +130,31 @@ internal fun EditorSession.cancelUpdateCheck() {
     updates.availableUpdate = null
 }
 
-internal fun EditorSession.checkUpdate(onResult: (Result<UpdateApk?>) -> Unit) {
+internal fun EditorSession.checkUpdate(manual: Boolean) {
+    if (
+        updates.updateCheck != null ||
+            updates.availableUpdate != null ||
+            updates.download != null
+    )
+        return
     val channel = updates.updateChannel
     updates.updateCheck =
         activity.lifecycleScope.launch {
             val result =
                 withContext(Dispatchers.IO) { runCatching { AppUpdates.check(channel) } }
             updates.updateCheck = null
-            onResult(result)
+            // 由主页在其他弹窗关闭后显示更新日志
+            updates.availableUpdate = result.getOrNull()
+            if (manual && updates.availableUpdate == null) {
+                val error = result.exceptionOrNull()
+                if (error == null) showMessage(R.string.update_empty)
+                else updateFailed(error, R.string.update_failed)
+            }
         }
 }
 
 private fun EditorSession.updateFailed(error: Throwable, fallback: Int) {
     showMessage(if (error is InvalidUpdate) R.string.update_invalid else fallback)
-}
-
-private fun EditorSession.checkManualUpdate(id: Long, onUpdate: (UpdateApk) -> Unit) {
-    checkUpdate { result ->
-        val update = result.getOrNull()
-        if (update != null) onUpdate(update)
-        else close(id) {
-            val error = result.exceptionOrNull()
-            if (error == null) showMessage(R.string.update_empty)
-            else updateFailed(error, R.string.update_failed)
-        }
-    }
 }
 
 private fun EditorSession.downloadUpdate(id: Long, apk: UpdateApk, onProgress: (Int) -> Unit) {
@@ -183,21 +183,12 @@ private fun EditorSession.downloadUpdate(id: Long, apk: UpdateApk, onProgress: (
         }
 }
 
-internal fun EditorSession.offerUpdate(initial: UpdateApk? = null) {
-    cancelUpdateCheck()
-    var apk by mutableStateOf(initial)
+internal fun EditorSession.offerUpdate(apk: UpdateApk) {
     var progress by mutableStateOf<Int?>(null)
     openModal(
         localized(R.string.update_log),
-        panel = { id ->
-            LaunchedEffect(id) {
-                if (apk == null && updates.updateCheck == null && dialogs.isOpen(id))
-                    checkManualUpdate(id) { apk = it }
-            }
-            UpdateNotes(apk) { progress }
-        },
+        panel = { UpdateNotes(apk) { progress } },
         onClose = {
-            cancelUpdateCheck()
             updates.download?.cancel()
             updates.download = null
         },
@@ -206,12 +197,11 @@ internal fun EditorSession.offerUpdate(initial: UpdateApk? = null) {
             localized(R.string.cancel),
             localized(R.string.update_install),
             { close(id) {} },
-            positiveEnabled = apk != null && !busy && progress == null,
+            positiveEnabled = !busy && progress == null,
         ) {
-            val target = apk ?: return@DialogButtons
             if (busy || progress != null || !dialogs.isOpen(id)) return@DialogButtons
             progress = 0
-            downloadUpdate(id, target) { progress = it }
+            downloadUpdate(id, apk) { progress = it }
         }
     }
 }
